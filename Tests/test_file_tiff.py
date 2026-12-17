@@ -382,6 +382,12 @@ class TestFileTiff:
             assert im.getpixel((0, 0)) == 32767
             assert im.getpixel((0, 1)) == 0
 
+    def test_32bit_unsigned_big_endian(self) -> None:
+        with Image.open("Tests/images/uint32.MM.tif") as im:
+            assert im.mode == "I"
+            assert im.getpixel((2, 0)) == 0x01020304
+            assert im.getpixel((3, 1)) == -1
+
     def test_12bit_rawmode(self) -> None:
         """Are we generating the same interpretation
         of the image as Imagemagick is?"""

@@ -333,3 +333,10 @@ Semi-transparent text on RGB images
 When drawing text on an RGB image in ``RGBA`` mode, the alpha of the ``fill``
 color was ignored and the text was drawn fully opaque. The text is now blended
 according to the alpha.
+
+Unsigned 32-bit big-endian TIFF images
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Single-channel big-endian TIFF images with 32-bit unsigned integer samples can now be
+opened, as ``I`` images, matching little-endian images. Previously, they raised
+:py:exc:`~PIL.UnidentifiedImageError`.

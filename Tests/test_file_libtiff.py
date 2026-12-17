@@ -623,6 +623,12 @@ class TestFileLibTiff(LibTiffTestCase):
                 assert reread.info["compression"] == im.info["compression"]
                 assert reread.getpixel((0, 0)) == 480
 
+    def test_32bit_unsigned_big_endian(self) -> None:
+        with Image.open("Tests/images/uint32.MM.deflate.tif") as im:
+            assert im.mode == "I"
+            assert im.getpixel((2, 0)) == 0x01020304
+            assert im.getpixel((3, 1)) == -1
+
     def test_g4_string_info(self, tmp_path: Path) -> None:
         """Tests String data in info directory"""
         test_file = "Tests/images/hopper_g4_500.tif"

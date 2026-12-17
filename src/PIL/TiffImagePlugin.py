@@ -204,6 +204,7 @@ OPEN_INFO = {
     (II, 0, (3,), 1, (32,), ()): ("F", "F;32F"),
     (MM, 0, (3,), 1, (32,), ()): ("F", "F;32BF"),
     (II, 1, (1,), 1, (32,), ()): ("I", "I;32N"),
+    (MM, 1, (1,), 1, (32,), ()): ("I", "I;32B"),
     (II, 1, (2,), 1, (32,), ()): ("I", "I;32S"),
     (MM, 1, (2,), 1, (32,), ()): ("I", "I;32BS"),
     (II, 1, (3,), 1, (32,), ()): ("F", "F;32F"),
@@ -1692,6 +1693,8 @@ class TiffImageFile(ImageFile.SeekableImageFile):
                 rawmode = "I;16N"
             elif rawmode.endswith((";16B", ";16L")):
                 rawmode = rawmode[:-1] + "N"
+            elif rawmode == "I;32B":
+                rawmode = "I;32N"
 
             tilewidth = self.tag_v2.get(TILEWIDTH)
             tilelength = self.tag_v2.get(TILELENGTH)
